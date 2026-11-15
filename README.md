@@ -155,6 +155,8 @@ In a terminal at the repository root, activate the Python environment and select
 the runtime configuration explicitly:
 
 ```powershell
+set "RAG_CONFIG_DIR=D:\dsp-vietnamese-legal-rag\configs"
+set "RAG_ENV_FILE=D:\dsp-vietnamese-legal-rag\.env"
 $env:RAG_CONFIG_DIR = (Resolve-Path .\configs).Path
 $env:RAG_ENV_FILE = (Resolve-Path .\.env).Path
 python -m src.api
@@ -254,6 +256,10 @@ Replace the example hostname with your tunnel's hostname. Remote access requires
 the host machine, preview, backend, Ollama, databases, and tunnel to remain
 running. This local preview setup has no built-in user authentication and is
 intended for controlled project demonstrations.
+
+To keep the hostname across terminal sessions, set
+`__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=your-host.ngrok-free.dev` in
+`frontend/.env.local` and restart dev or preview. This local file is ignored by Git.
 
 ## Evaluation and benchmarks
 
